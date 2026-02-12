@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>The Collection | Justine Filipino Cuisine</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@200;400;600&family=Barlow+Condensed:wght@300;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-light: #f4e0af;
+      --dark-bg: #050505;
+      --glass: rgba(5, 5, 5, 0.85);
+      --transition-long: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    body {
+      background-color: var(--dark-bg);
+      color: #e0e0e0;
+      font-family: 'Montserrat', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* --- FULL PAGE VIDEO BACKGROUND FIX --- */
+    .video-wrapper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: -2;
+      overflow: hidden;
+    }
+
+    #video-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.35; /* Adjusted for better text readability */
+      filter: brightness(40%) contrast(110%);
+    }
+
+    .video-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      /* radial gradient creates a "spotlight" effect on the menu */
+      background: radial-gradient(circle at center, transparent 0%, var(--dark-bg) 90%);
+      z-index: -1;
+    }
+
+    /* --- LUXURY NAV --- */
+    .header_section {
+      background: var(--glass);
+      backdrop-filter: blur(25px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+      padding: 25px 0;
+      transition: var(--transition-long);
+    }
+
+    .navbar-brand {
+      font-family: 'Cinzel', serif;
+      font-size: 1.6rem;
+      letter-spacing: 6px;
+      color: #fff !important;
+    }
+
+    .nav-link {
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      margin: 0 20px;
+      color: #fff !important;
+      opacity: 0.7;
+      transition: 0.4s;
+    }
+
+    .nav-link:hover { opacity: 1; color: var(--gold) !important; }
+
+    /* --- BUTTONS WITH LUXURY SPACING --- */
+    .btn-gold-action {
+      background: var(--gold) !important;
+      color: #000 !important;
+      border-radius: 0;
+      padding: 15px 45px !important;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      border: 1px solid var(--gold) !important;
+      transition: var(--transition-long);
+      margin-left: 30px; /* Space from nav links */
+      display: inline-block;
+    }
+
+    .btn-gold-action:hover {
+      background: transparent !important;
+      color: var(--gold) !important;
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+    }
+
+    /* --- MENU CONTENT --- */
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      letter-spacing: 10px;
+      background: linear-gradient(to bottom, #fff 30%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+
+    .menu-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      margin-bottom: 40px;
+      transition: var(--transition-long);
+      backdrop-filter: blur(5px);
+    }
+
+    .menu-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.05);
+    }
+
+    .img-box {
+      overflow: hidden;
+      height: 300px;
+    }
+
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 2s ease;
+    }
+
+    .menu-card:hover .img-box img { transform: scale(1.1); }
+
+    .menu-card-body { padding: 30px; }
+
+    .dish-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      letter-spacing: 2px;
+      color: #fff;
+    }
+
+    .dish-price {
+      color: var(--gold);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      letter-spacing: 2px;
+    }
+
+    .dish-desc {
+      font-size: 0.85rem;
+      font-weight: 200;
+      line-height: 1.8;
+      color: #ccc;
+      margin-top: 15px;
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      background: rgba(0,0,0,0.9);
+      padding: 100px 0;
+      border-top: 1px solid rgba(212, 175, 55, 0.1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="video-wrapper">
+    <video autoplay loop muted playsinline id="video-bg">
+      <source src="pinoy.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+  </div>
+
+  <header class="header_section sticky-top">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg px-0">
+        <a class="navbar-brand" href="index.html">JUSTINE</a>
+        
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainNav">
+          <i class="fas fa-bars text-white"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ml-auto align-items-center">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="menu.html" style="color: var(--gold) !important; opacity: 1;">Menu</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">The Story</a></li>
+            <li class="nav-item"><a class="nav-link" href="book.html">Reservations</a></li>
+            <li class="nav-item"><a href="order.html" class="btn btn-gold-action">Order Online</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container py-5">
+    <div class="text-center mt-5 mb-5 pb-5">
+      <span class="text-uppercase" style="letter-spacing: 10px; font-size: 0.7rem; color: var(--gold);" data-aos="fade-down">The Culinary Gallery</span>
+      <h1 class="section-title" data-aos="fade-up">The Menu</h1>
+      <div style="width: 60px; height: 1px; background: var(--gold); margin: 0 auto;" data-aos="zoom-in"></div>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="menu-card">
+          <div class="img-box"><img src="dinuguan.jpg" alt="Dinuguan"></div>
+          <div class="menu-card-body">
+            <div class="d-flex justify-content-between">
+              <h4 class="dish-name">Dinuguan</h4>
+              <span class="dish-price">₱320</span>
+            </div>
+            <p class="dish-desc">Savory pork confit simmered in a dark, umami-rich vinegar reduction with siling haba.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="menu-card">
+          <div class="img-box"><img src="bulalo.jpg" alt="Bulalo"></div>
+          <div class="menu-card-body">
+            <div class="d-flex justify-content-between">
+              <h4 class="dish-name">Bulalo</h4>
+              <span class="dish-price">₱650</span>
+            </div>
+            <p class="dish-desc">48-hour slow-boiled beef shank, marrow gold, and charred sweet corn in a crystal clear broth.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="menu-card">
+          <div class="img-box"><img src="menudo.jpg" alt="Menudo"></div>
+          <div class="menu-card-body">
+            <div class="d-flex justify-content-between">
+              <h4 class="dish-name">Menudo</h4>
+              <span class="dish-price">₱350</span>
+            </div>
+            <p class="dish-desc">Braised pork and liver medallions with pimiento, chickpeas, and a rich tomato-garlic base.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center my-5 py-5" data-aos="fade-up">
+      <h2 class="section-title" style="font-size: 2.5rem;">Dolce Filipino</h2>
+      <p class="dish-desc text-uppercase" style="letter-spacing: 5px;">A Sweet Conclusion</p>
+    </div>
+
+    <div class="row">
+      <div class="col-md-4" data-aos="zoom-in-up" data-aos-delay="100">
+        <div class="menu-card">
+          <div class="img-box"><img src="halo-halo.jpeg" alt="Halo-Halo"></div>
+          <div class="menu-card-body text-center">
+            <h4 class="dish-name">Halo-Halo Deluxe</h4>
+            <span class="dish-price">₱180</span>
+            <p class="dish-desc">Hand-scraped milk ice, house-made ube halaya, and gold-leaf leche flan.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="zoom-in-up" data-aos-delay="200">
+        <div class="menu-card">
+          <div class="img-box"><img src="biko.jpg" alt="Biko"></div>
+          <div class="menu-card-body text-center">
+            <h4 class="dish-name">Sticky Biko</h4>
+            <span class="dish-price">₱150</span>
+            <p class="dish-desc">Heirloom sticky rice, coconut caramel, topped with crispy coconut curd latik.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="zoom-in-up" data-aos-delay="300">
+        <div class="menu-card">
+          <div class="img-box"><img src="bukopandan.jpg" alt="Buko Pandan"></div>
+          <div class="menu-card-body text-center">
+            <h4 class="dish-name">Buko Pandan</h4>
+            <span class="dish-price">₱140</span>
+            <p class="dish-desc">Young coconut ribbons and aromatic pandan pearls in a velvet cream dressing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-5 pt-5 mb-5">
+      <a href="book.html" class="btn btn-gold-action" style="margin:0; font-size: 1rem; padding: 20px 60px !important;">
+        Book an Experience
+      </a>
+    </div>
+  </main>
+
+  <footer class="text-center">
+    <div class="container">
+      <h2 class="navbar-brand mb-4">JUSTINE</h2>
+      <p class="small text-muted" style="letter-spacing: 5px;">MANILA &bull; CEBU &bull; LONDON</p>
+      <div class="mt-4 mb-5 d-flex justify-content-center">
+        <a href="#" class="text-white mx-4 opacity-50"><i class="fab fa-instagram fa-lg"></i></a>
+        <a href="#" class="text-white mx-4 opacity-50"><i class="fab fa-facebook-f fa-lg"></i></a>
+      </div>
+      <p class="tiny" style="font-size: 0.6rem; opacity: 0.4;">&copy; 2026 JUSTINE FILIPINO CUISINE.</p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1500, once: true });
+    
+    // Smooth Navbar scroll effect
+    $(window).scroll(function() {
+      if ($(this).scrollTop() > 80) {
+        $('.header_section').css({
+          'padding': '15px 0',
+          'background': 'rgba(5, 5, 5, 0.95)'
+        });
+      } else {
+        $('.header_section').css({
+          'padding': '25px 0',
+          'background': 'rgba(5, 5, 5, 0.85)'
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>
